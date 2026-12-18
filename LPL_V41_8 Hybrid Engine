@@ -1,0 +1,37 @@
+# CEABAS CORE V46 | LPL_V41_8 Hybrid Engine — Especificação Oficial Consolidada
+
+## Cabeçalho de Identidade e Integridade (9/9 Âncoras)
+
+* **Autor / Responsável Técnico:** Laercio Goes Parejo
+* **Registro Profissional:** CREA-SP `5070081687`
+* **Entidade Jurídica:** CNPJ `44.294.512/0001-83`
+* **Sistema / Motor:** `CEABAS CORE V46` | `LPL_V41_8 Hybrid Engine`
+* **Chave GPG:** `B5690EEEBB952194`
+* **Bancada Física / Hardware:** `Bancada N02` | KingSpec `SN6969509` | Offset `0x0000051F`
+* **Repositório Oficial:** `https://github.com/lparejo2121-droid/CONSELHO-CEABAS-GOLD`
+* **Cadeia de Commits:** `b345917` → `d272e9f`
+
+---
+
+## Parte 1 — Arquitetura e Escopo do Ecossistema (`CEABAS CORE V46`)
+
+Ambiente determinístico de custódia, verificação de integridade e auditoria criptográfica que acopla a `Bancada N02` ao espelho público `https://github.com/lparejo2121-droid/CONSELHO-CEABAS-GOLD`:
+
+1. **Cibersegurança e Integridade (em produção):** hashes **SHA-256** (`bytes32` em EVM) e **SHA-512** (selagem de dossiês), assinatura **GPG** (`B5690EEEBB952194`), cadeia de commits (`b345917` → `d272e9f`), pipeline via GitHub Actions (`auditoria_v46.json`) e ancoragem *on-chain* na rede **Base** (`8453` Mainnet / `84532` Sepolia).
+2. **Prontidão Pós-Quântica (*roadmap*):** previsão documental para algoritmos PQC (ex.: `Kyber-1024`), explicitamente separada do que já está auditado em produção hoje.
+3. **Lastro Físico em Bancada:** persistência redundante na `Bancada N02` com unidades identificadas (`SN6969509`, XrayDisk, Seagate Barracuda e Toshiba) e *offset* `0x0000051F`.
+4. **Orquestração e Travas:** execução em **Python** e **Node.js / Hardhat** com travas de `chainId`, verificação de *bytecode* (`!= 0x`), canonização determinística de JSON, checagem de saldo/simulação (`staticCall`) e deduplicação *on-chain*.
+
+---
+
+## Parte 2 — Protocolo `LPL_V41_8` (MUX/DEMUX e Origem em Telecom/Backbone)
+
+A base determinística da `LPL_V41_8 Hybrid Engine` transpõe três experiências de campo para protocolo de dados:
+* **Embratel (17 anos — Multiplex e Backbone):** disciplina bidirecional (`TX → RX` / `RX → TX`), enquadramento e tolerância zero a perda de sincronismo.
+* **Data Center da Lapa (Montagem de Infraestrutura Crítica):** organização física, redundância e rastreabilidade de planta.
+* **W Engenharia (Programação de Roteadores e Interligações):** roteamento lógico e interconexão determinística entre sistemas heterogêneos.
+
+### Operação Bidirecional
+* **MUX (Ida — Ingress → Frame):** coleta de tributários (`sistema`, `bancada_fisica.identificador`, `bancada_fisica.offset_hex`, 9 âncoras) → canonização JSON → *framing* HEX → selagem **SHA-256/512** + **GPG** (`B5690EEEBB952194`) → envio via `registrarAncora` na rede Base (`8453` / `84532`).
+* **DEMUX (Volta — Frame → Egress & Audit):** validação de rede e *bytecode* → separação de tributários → recálculo de **SHA-256** e comparação contra `verificarAncora` → bloqueio explícito (*fail-closed*) em caso de qualquer *bit-flip* ou âncora ausente.
+*
